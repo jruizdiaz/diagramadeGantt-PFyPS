@@ -1,0 +1,457 @@
+import React, { useState } from 'react';
+import { Calendar, Users, CheckCircle, AlertTriangle, FileText, Trophy, ChevronRight } from 'lucide-react';
+
+const Timeline = () => {
+  const [selectedWeek, setSelectedWeek] = useState(null);
+  const [showPhase, setShowPhase] = useState('all');
+
+  const weeks = [
+    // PROYECTO FINAL - Semanas 1-8
+    {
+      week: 1,
+      phase: 'pf',
+      title: 'Diagnóstico y Estrategia (1/2)',
+      activities: [
+        'Constitución de empresas y acta',
+        'Benchmark de e-commerce',
+        'Dimensión del mercado (TAM/SAM/SOM)',
+        'Análisis de competidores'
+      ],
+      deliverable: null,
+      color: 'blue'
+    },
+    {
+      week: 2,
+      phase: 'pf',
+      title: 'Diagnóstico y Estrategia (2/2)',
+      activities: [
+        'Presupuesto anual',
+        'Márgenes y punto de equilibrio',
+        'ROI esperado',
+        'Parámetros económico-financieros'
+      ],
+      deliverable: 'Entregable 1: Modelo Empresa Propuesta 1',
+      color: 'blue'
+    },
+    {
+      week: 3,
+      phase: 'pf',
+      title: 'Identidad y UX (1/2)',
+      activities: [
+        'Identidad de marca',
+        'Definición de buyer persona',
+        'Customer Journey',
+        'Wireframes iniciales'
+      ],
+      deliverable: null,
+      color: 'blue'
+    },
+    {
+      week: 4,
+      phase: 'pf',
+      title: 'Identidad y UX (2/2)',
+      activities: [
+        'Arquitectura de información',
+        'Wireframes completos',
+        'Validación de UX',
+        'Proyecto económico-financiero'
+      ],
+      deliverable: 'Entregable 2: Modelo Empresa Propuesta 2',
+      color: 'blue'
+    },
+    {
+      week: 5,
+      phase: 'pf',
+      title: 'Setup Técnico (1/2)',
+      activities: [
+        'Decisión Go/NO Go',
+        'Setup del CMS',
+        'Configuración inicial del sitio',
+        'Modo ensayo'
+      ],
+      deliverable: null,
+      color: 'blue'
+    },
+    {
+      week: 6,
+      phase: 'pf',
+      title: 'Setup Técnico (2/2)',
+      activities: [
+        'Desarrollo de contenidos',
+        'Catálogo de productos',
+        'SEO on-page',
+        'Optimización técnica'
+      ],
+      deliverable: null,
+      color: 'blue'
+    },
+    {
+      week: 7,
+      phase: 'pf',
+      title: 'Medición y Lanzamiento (1/2)',
+      activities: [
+        'Configuración de medición',
+        'Google Analytics setup',
+        'Plan de medios digital',
+        'Documento técnico del CMS'
+      ],
+      deliverable: null,
+      color: 'blue'
+    },
+    {
+      week: 8,
+      phase: 'pf',
+      title: 'Medición y Lanzamiento (2/2)',
+      activities: [
+        'Revisión final con titulares',
+        'Ajustes finales',
+        'Preparación de documentación',
+        'Validación de objetivos'
+      ],
+      deliverable: 'ENTREGA FINAL: Documento completo Proyecto Final',
+      color: 'blue',
+      milestone: true
+    },
+    // PRÁCTICAS SUPERVISADAS - Semanas 9-15
+    {
+      week: 9,
+      phase: 'pps',
+      title: 'Plan de Marketing (1/2)',
+      activities: [
+        'Plan de Marketing',
+        'Plan de Medios',
+        'Preparación CMS Operativo',
+        'Inicio de simulación empresarial'
+      ],
+      deliverable: 'Entrega: Plan Marketing, Medios y CMS Operativo',
+      color: 'green'
+    },
+    {
+      week: 10,
+      phase: 'pps',
+      title: 'Crisis 1 y Gestión',
+      activities: [
+        'Gestión de Crisis 1 (simulador)',
+        'Seguimiento con ticket',
+        'Clínica de apoyo',
+        'Resolución de problemas'
+      ],
+      deliverable: 'Entregable: Documento y Gantt Crisis 1',
+      color: 'green',
+      crisis: true
+    },
+    {
+      week: 11,
+      phase: 'pps',
+      title: 'Revisión y Ajustes',
+      activities: [
+        'Revisión de entregable semana 10',
+        'Feedback de profesores',
+        'Implementación de mejoras',
+        'Preparación para Crisis 2'
+      ],
+      deliverable: null,
+      color: 'green'
+    },
+    {
+      week: 12,
+      phase: 'pps',
+      title: 'Crisis 2 - Inicio',
+      activities: [
+        'Gestión de Crisis 2 (simulador)',
+        'Análisis de situación',
+        'Planificación de solución',
+        'Seguimiento con ticket'
+      ],
+      deliverable: null,
+      color: 'green',
+      crisis: true
+    },
+    {
+      week: 13,
+      phase: 'pps',
+      title: 'Crisis 2 - Resolución y Entrega Final',
+      activities: [
+        'Resolución de Crisis 2',
+        'Preparación entrega final',
+        'Documentación completa',
+        'Preparación para defensa'
+      ],
+      deliverable: 'Entregable: Documento y Gantt Crisis 2 + Entrega Final',
+      color: 'green'
+    },
+    {
+      week: 14,
+      phase: 'pps',
+      title: 'Defensa de Resultados 1',
+      activities: [
+        'Presentación de resultados',
+        'Defensa ante tribunal',
+        'Justificación de decisiones',
+        'Análisis de KPIs'
+      ],
+      deliverable: 'Defensa 1',
+      color: 'green',
+      defense: true
+    },
+    {
+      week: 15,
+      phase: 'pps',
+      title: 'Defensa de Resultados 2',
+      activities: [
+        'Presentación de resultados finales',
+        'Defensa completa ante tribunal',
+        'Evaluación final',
+        'Cierre del proyecto'
+      ],
+      deliverable: 'Defensa 2 - CIERRE',
+      color: 'green',
+      defense: true,
+      milestone: true
+    }
+  ];
+
+  const filteredWeeks = weeks.filter(w => 
+    showPhase === 'all' || w.phase === showPhase
+  );
+
+  const getColorClasses = (color, selected) => {
+    const colors = {
+      blue: {
+        bg: selected ? 'bg-blue-600' : 'bg-blue-500',
+        border: 'border-blue-400',
+        dot: 'bg-blue-400',
+        line: 'bg-blue-500/30'
+      },
+      green: {
+        bg: selected ? 'bg-green-600' : 'bg-green-500',
+        border: 'border-green-400',
+        dot: 'bg-green-400',
+        line: 'bg-green-500/30'
+      }
+    };
+    return colors[color];
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4 md:p-8">
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 mb-6 border border-white/20">
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2 flex items-center gap-3">
+            <Calendar className="w-8 h-8" />
+            Línea de Tiempo - PF y PPS
+          </h1>
+          <p className="text-slate-300 text-lg">TUCEMD - 16 Semanas</p>
+          
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+            <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+              <div className="text-2xl font-bold text-blue-400">8</div>
+              <div className="text-sm text-slate-300">Semanas PF</div>
+            </div>
+            <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+              <div className="text-2xl font-bold text-green-400">7</div>
+              <div className="text-sm text-slate-300">Semanas PPS</div>
+            </div>
+            <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+              <div className="text-2xl font-bold text-purple-400">300</div>
+              <div className="text-sm text-slate-300">Estudiantes</div>
+            </div>
+            <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+              <div className="text-2xl font-bold text-yellow-400">8</div>
+              <div className="text-sm text-slate-300">Profesores</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Filters */}
+        <div className="bg-white/10 backdrop-blur-lg rounded-xl p-4 mb-6 border border-white/20">
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => setShowPhase('all')}
+              className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                showPhase === 'all'
+                  ? 'bg-white text-slate-900'
+                  : 'bg-white/10 text-white hover:bg-white/20'
+              }`}
+            >
+              Ver Todo
+            </button>
+            <button
+              onClick={() => setShowPhase('pf')}
+              className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                showPhase === 'pf'
+                  ? 'bg-blue-500 text-white'
+                  : 'bg-white/10 text-white hover:bg-white/20'
+              }`}
+            >
+              Proyecto Final (Sem. 1-8)
+            </button>
+            <button
+              onClick={() => setShowPhase('pps')}
+              className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                showPhase === 'pps'
+                  ? 'bg-green-500 text-white'
+                  : 'bg-white/10 text-white hover:bg-white/20'
+              }`}
+            >
+              Prácticas Supervisadas (Sem. 9-15)
+            </button>
+          </div>
+        </div>
+
+        {/* Timeline */}
+        <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 md:p-8 border border-white/20">
+          <div className="relative">
+            {filteredWeeks.map((week, index) => {
+              const isSelected = selectedWeek === week.week;
+              const colors = getColorClasses(week.color, isSelected);
+              const isLast = index === filteredWeeks.length - 1;
+              
+              return (
+                <div key={week.week} className="relative pb-12">
+                  {/* Vertical Line */}
+                  {!isLast && (
+                    <div className={`absolute left-6 top-12 w-0.5 h-full ${colors.line}`}></div>
+                  )}
+                  
+                  {/* Timeline Item */}
+                  <div className="relative flex gap-6">
+                    {/* Left Side - Week Number & Dot */}
+                    <div className="flex flex-col items-center flex-shrink-0">
+                      <div className={`w-12 h-12 rounded-full ${colors.bg} flex items-center justify-center border-4 ${colors.border} shadow-lg z-10`}>
+                        <span className="text-white font-bold text-sm">{week.week}</span>
+                      </div>
+                    </div>
+                    
+                    {/* Right Side - Content */}
+                    <div className="flex-1 pt-0">
+                      <div
+                        onClick={() => setSelectedWeek(isSelected ? null : week.week)}
+                        className={`${colors.bg} rounded-xl p-5 cursor-pointer transform transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl border-2 ${
+                          isSelected ? 'border-white shadow-2xl' : 'border-transparent'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-2 flex-wrap">
+                              <span className="font-bold text-white text-lg">
+                                Semana {week.week}
+                              </span>
+                              {week.milestone && (
+                                <Trophy className="w-5 h-5 text-yellow-300" />
+                              )}
+                              {week.crisis && (
+                                <AlertTriangle className="w-5 h-5 text-red-300" />
+                              )}
+                              {week.defense && (
+                                <Users className="w-5 h-5 text-purple-300" />
+                              )}
+                            </div>
+                            <h3 className="font-semibold text-white text-base mb-2">
+                              {week.title}
+                            </h3>
+                            {week.deliverable && (
+                              <div className="flex items-start gap-2 mt-3 bg-white/20 rounded-lg p-3">
+                                <FileText className="w-4 h-4 text-yellow-300 mt-0.5 flex-shrink-0" />
+                                <span className="text-yellow-100 text-sm font-medium">
+                                  {week.deliverable}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                          <ChevronRight className={`w-5 h-5 text-white/70 transition-transform ${isSelected ? 'rotate-90' : ''}`} />
+                        </div>
+
+                        {/* Expanded Content */}
+                        {isSelected && (
+                          <div className="mt-4 pt-4 border-t border-white/30 animate-in fade-in duration-300">
+                            <h4 className="text-white font-semibold mb-3 flex items-center gap-2">
+                              <CheckCircle className="w-4 h-4" />
+                              Actividades:
+                            </h4>
+                            <ul className="space-y-2">
+                              {week.activities.map((activity, idx) => (
+                                <li key={idx} className="text-white/90 text-sm flex items-start gap-3 bg-white/10 rounded-lg p-2">
+                                  <span className="text-white/70 mt-1 flex-shrink-0">•</span>
+                                  <span>{activity}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Legend */}
+          <div className="mt-8 pt-6 border-t border-white/20">
+            <h3 className="text-white font-semibold mb-4">Leyenda:</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-blue-500 rounded-lg"></div>
+                <span className="text-slate-300 text-sm">Proyecto Final</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-green-500 rounded-lg"></div>
+                <span className="text-slate-300 text-sm">Prácticas Supervisadas</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Trophy className="w-6 h-6 text-yellow-300" />
+                <span className="text-slate-300 text-sm">Hito Importante</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <AlertTriangle className="w-6 h-6 text-red-300" />
+                <span className="text-slate-300 text-sm">Gestión de Crisis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Additional Info */}
+        <div className="grid md:grid-cols-2 gap-6 mt-6">
+          <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+            <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <FileText className="w-6 h-6" />
+              Evaluación
+            </h3>
+            <div className="space-y-3">
+              <div>
+                <div className="text-blue-400 font-semibold">Proyecto Final:</div>
+                <div className="text-slate-300 text-sm">60% Grupal • 40% Individual</div>
+              </div>
+              <div>
+                <div className="text-green-400 font-semibold">Prácticas Supervisadas:</div>
+                <div className="text-slate-300 text-sm">50% Grupal • 50% Individual</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
+            <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+              <Users className="w-6 h-6" />
+              Equipo Docente
+            </h3>
+            <div className="space-y-2 text-slate-300 text-sm">
+              <div><span className="font-semibold text-white">Titulares:</span> Gustavo Echeverría, Marina Mattarolo</div>
+              <div><span className="font-semibold text-white">Adjuntos:</span> Juan Ruíz Díaz, Darío Niro, Natanael Soberón, Pablo Escaf, Pablo Molina, Eugenia Nagera</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="text-center mt-8 text-slate-400 text-sm">
+          <p>Diseño instruccional por Mg.Lic. Juan Ruíz Díaz</p>
+          <p className="mt-1">Tecnicatura Universitaria en Comercio Electrónico y Marketing Digital</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Timeline;
